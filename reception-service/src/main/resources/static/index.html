@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HotelOS - Real Vaqtli Mehmonxona Boshqaruv Tizimi">
+    <title>HotelOS - Operatsiyalar Paneli</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Authentication Overlay -->
+    <div id="auth-overlay" class="auth-overlay">
+        <div class="auth-card">
+            <h2>HotelOS Tizimiga Kirish</h2>
+            <p>Iltimos, xavfsiz autentifikatsiya parolini kiriting</p>
+            <div class="input-group">
+                <input type="password" id="auth-password" placeholder="Parolni kiriting (admin123)">
+            </div>
+            <button onclick="authenticate()" id="btn-login">Kirish</button>
+            <div id="auth-error" class="error-text"></div>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div id="app-container" class="app-container hidden">
+        
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <h1>HotelOS <span>Real-Time Console</span></h1>
+            </div>
+            <div class="status-area">
+                <span class="status-indicator connected" id="ws-status">Kutmoqda...</span>
+            </div>
+        </header>
+
+        <!-- Grid Dashboard -->
+        <div class="dashboard-grid">
+            
+            <!-- Left Panel: Rooms Grid & Forms -->
+            <div class="panel-left">
+                <!-- Room Inventory Section -->
+                <section class="card rooms-section">
+                    <h2>Mehmonxona Xonalari (10 ta xona)</h2>
+                    <div class="rooms-grid" id="rooms-container">
+                        <!-- Rooms generated dynamically -->
+                    </div>
+                </section>
+
+                <!-- Actions / Forms Section -->
+                <div class="actions-grid">
+                    <!-- Check-in Form -->
+                    <section class="card form-card">
+                        <h3>Mehmonni Joylashtirish (Check-in)</h3>
+                        <form id="checkin-form" onsubmit="handleCheckIn(event)">
+                            <div class="input-group">
+                                <label for="ci-name">Mehmon ismi</label>
+                                <input type="text" id="ci-name" required placeholder="Masalan: Ali Valiyev">
+                            </div>
+                            <div class="input-group">
+                                <label for="ci-passport">Pasport raqami</label>
+                                <input type="text" id="ci-passport" required placeholder="Masalan: AA1234567">
+                            </div>
+                            <div class="row-fields">
+                                <div class="input-group">
+                                    <label for="ci-type">Xona turi</label>
+                                    <select id="ci-type" required>
+                                        <option value="SINGLE">Single (Bir kishilik)</option>
+                                        <option value="DOUBLE">Double (Ikki kishilik)</option>
+                                        <option value="SUITE">Suite (Lyuks)</option>
+                                        <option value="ACCESSIBLE">Accessible (Maxsus)</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="ci-nights">Tunlar soni</label>
+                                    <input type="number" id="ci-nights" value="1" min="1" required>
+                                </div>
+                            </div>
+                            <div class="row-fields">
+                                <div class="input-group">
+                                    <label for="ci-floor">Qavat afzalligi</label>
+                                    <select id="ci-floor">
+                                        <option value="">Ahamiyatsiz</option>
+                                        <option value="1">1-qavat</option>
+                                        <option value="2">2-qavat</option>
+                                    </select>
+                                </div>
+                                <div class="input-group checkbox-group">
+                                    <label for="ci-lift">Liftga yaqin</label>
+                                    <input type="checkbox" id="ci-lift">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Check-in qilish</button>
+                        </form>
+                    </section>
+
+                    <!-- Room Service Order Form -->
+                    <section class="card form-card">
+                        <h3>Xona Xizmati Buyurtmasi</h3>
+                        <form id="order-form" onsubmit="handlePlaceOrder(event)">
+                            <div class="input-group">
+                                <label for="ord-room">Xona raqami</label>
+                                <select id="ord-room" required>
+                                    <!-- Dynamic occupied rooms list -->
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="ord-item">Buyurtma to'plami</label>
+                                <select id="ord-item" required>
+                                    <option value="CoffeeAndSandwich">2 ta Qahva & 1 ta Sandvich ($15.00)</option>
+                                    <option value="LunchMenu">Tushlik menyusi ($25.00)</option>
+                                    <option value="TeaAndCake">Choy & Tort to'plami ($10.00)</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-accent">Buyurtma berish</button>
+                        </form>
+                    </section>
+
+                    <!-- Maintenance Form -->
+                    <section class="card form-card">
+                        <h3>Texnik Muammoni Xabar Qilish</h3>
+                        <form id="maintenance-form" onsubmit="handleReportMaintenance(event)">
+                            <div class="row-fields">
+                                <div class="input-group">
+                                    <label for="mnt-room">Xona raqami</label>
+                                    <select id="mnt-room" required>
+                                        <!-- All rooms -->
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label for="mnt-priority">Shoshilinchlik</label>
+                                    <select id="mnt-priority" required>
+                                        <option value="CRITICAL">Critical (Kritik)</option>
+                                        <option value="HIGH">High (Yuqori)</option>
+                                        <option value="NORMAL">Normal (Normal)</option>
+                                        <option value="LOW">Low (Past)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="mnt-desc">Muammo tavsifi</label>
+                                <input type="text" id="mnt-desc" required placeholder="Masalan: Singan dush, Suv sizib chiqmoqda">
+                            </div>
+                            <button type="submit" class="btn-danger">Muammoni yuborish</button>
+                        </form>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Right Panel: Microservices Actions & Live Queues -->
+            <div class="panel-right">
+                
+                <!-- Housekeeping Terminal simulation -->
+                <section class="card queue-card">
+                    <h3 class="housekeeping-header">Tozalash Servisi Navbati (Housekeeping)</h3>
+                    <div class="queue-list" id="housekeeping-list">
+                        <!-- Dirty/Cleaning rooms lists -->
+                    </div>
+                </section>
+
+                <!-- Room Service Kitchen Terminal simulation -->
+                <section class="card queue-card">
+                    <h3 class="roomservice-header">Xona Xizmati Navbati (Oshxona)</h3>
+                    <div class="queue-list" id="roomservice-list">
+                        <!-- Active room service orders -->
+                    </div>
+                </section>
+
+                <!-- Maintenance Priority Queue simulation -->
+                <section class="card queue-card">
+                    <h3 class="maintenance-header">Texnik Xizmat Ustuvorlik Navbati</h3>
+                    <div class="queue-list" id="maintenance-list">
+                        <!-- Maintenance issues sorted by custom algorithm -->
+                    </div>
+                </section>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Notification system -->
+    <div id="notification-toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

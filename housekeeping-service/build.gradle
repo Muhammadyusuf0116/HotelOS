@@ -1,0 +1,13 @@
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    
+    // Database Drivers
+    implementation 'com.h2database:h2'
+    runtimeOnly 'org.postgresql:postgresql'
+    implementation 'org.springframework.boot:spring-boot-starter-amqp'
+
+}
+
+bootJar {
+    archiveFileName = 'housekeeping-service.jar'
+}

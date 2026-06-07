@@ -1,0 +1,6 @@
+rootProject.name = 'HotelOS'
+include 'api-gateway'
+include 'reception-service'
+include 'housekeeping-service'
+include 'room-service'
+include 'maintenance-service'

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/api-gateway/HotelOS.api-gateway.main.iml" filepath="$PROJECT_DIR$/.idea/modules/api-gateway/HotelOS.api-gateway.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/housekeeping-service/HotelOS.housekeeping-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/housekeeping-service/HotelOS.housekeeping-service.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/maintenance-service/HotelOS.maintenance-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/maintenance-service/HotelOS.maintenance-service.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/reception-service/HotelOS.reception-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/reception-service/HotelOS.reception-service.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/room-service/HotelOS.room-service.main.iml" filepath="$PROJECT_DIR$/.idea/modules/room-service/HotelOS.room-service.main.iml" />
+    </modules>
+  </component>
+</project>
